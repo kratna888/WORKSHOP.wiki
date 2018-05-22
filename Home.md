@@ -5,9 +5,7 @@ Step1: ssh into your sandbox
 
 
 ```
-ssh root@66.70.186.184
-user: workshop
-password: rd0c0ntrail123
+
 ```
  
 ```
