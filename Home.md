@@ -12,8 +12,6 @@ password: rd0c0ntrail123
 ssh stack@10.10.17.x ( please follow the sandbox assignment sheet) 
 Password: rd0c0ntrail123
  
-
-
 Step2:   Introspection of the overcloud nodes 
 
 
