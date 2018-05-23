@@ -1,7 +1,7 @@
 Deployment Procedure 
 
 
-Step1: ssh into your sandbox 
+Step1: Goto etherpad and reserve your sandbox
 
 
 ```
