@@ -22,8 +22,7 @@ Step2:   Introspection of the overcloud nodes
 ```
 (undercloud) [stack@env-1-undercloud ~]$ Source /home/stack/stackrc
 (undercloud) [stack@env-1-undercloud ~]$ openstack overcloud node import /home/stack/instack-env.json
-(undercloud) [stack@env-1-undercloud ~]$ openstack overcloud node introspect --all
-manageable --provide
+(undercloud) [stack@env-1-undercloud ~]$ openstack overcloud node introspect --all-manageable --provide
 ```
 
 
