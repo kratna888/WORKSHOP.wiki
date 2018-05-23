@@ -9,7 +9,7 @@ https://beta.etherpad.org/p/077XPPzxGK
 ```
  
 ```
-ssh stack@10.10.17.x ( please follow the sandbox assignment sheet)
+ssh stack@10.10.17.x ( your sandbox IP ) 
 Password: rd0c0ntrail123
 ```
  
