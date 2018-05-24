@@ -65,6 +65,8 @@ Step 6: Download a cirros image
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ curl -O http://download.cirros-cloud.net/0.3.5/cirros-0.3.5-x86_64-disk.img
+or
+(undercloud) [stack@env-1-undercloud ~]$ curl -O http://10.10.16.101:/tinycore-in-network.qcow2
 ```
 
 
