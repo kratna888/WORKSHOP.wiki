@@ -74,6 +74,8 @@ Step 7:  Image Create
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ openstack image create --container-format bare --disk-format qcow2 --file cirros-0.3.5-x86_64-disk.img cirros
+or
+openstack image create --container-format bare --disk-format qcow2 --file tinycore-in-network.qcow2 tiny
 ```
 
 
@@ -101,6 +103,9 @@ Step 10 : Create an Instance
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$  nova boot --image cirros --flavor cirros --nic net-id=`openstack network show net1 -c id -f value` --availability-zone nova:overcloud-novacompute-0.localdomain c1
+or 
+nova boot --image tiny --flavor cirros --nic net-id=`openstack network show net1 -c id -f value` --availability-zone nova:overcloud-novacompute-0.localdomain t1
+nova boot --image tiny --flavor cirros --nic net-id=`openstack network show net1 -c id -f value` --availability-zone nova:overcloud-novacompute-0.localdomain t2
 ```
  
 ```
