@@ -1,16 +1,22 @@
 Deployment Procedure 
 
 
-Step1: Goto etherpad and reserve your sandbox
+Step1: git clone 
 
 
 ```
-https://beta.etherpad.org/p/077XPPzxGK
+git clone https://github.com/broskos/vancouver-lab
 ```
  
 ```
-ssh stack@10.10.17.x ( your sandbox IP ) 
-Password: rd0c0ntrail123
+/root/vancouver-lab/inventory 
+vi hosts
+```
+
+example :
+``` 
+[servers]
+10.10.16.102 instances=1 starting_ip=101
 ```
  
 
