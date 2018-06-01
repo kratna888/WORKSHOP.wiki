@@ -8,6 +8,8 @@ Step1: git clone
 git clone https://github.com/broskos/vancouver-lab
 ```
  
+Step 2: update the hosts file 
+
 ```
 /root/vancouver-lab/inventory 
 vi hosts
@@ -19,12 +21,21 @@ example :
 10.10.16.102 instances=1 starting_ip=101
 ```
  
+Please Note in this playbook the target node IPs are harder to be 10.10.17.x, please replace them with your target node IP. 
+
+roles/undercloud/tasks/main.yml  << - in this file , replace the IPADDR and GATEWAY 
+build-undercloud-vm.yml << -- replace 10.10.17 with your undercloud VM IP
+counter.yml <<-- 10.10.17 with your target node IP
 
 
-Step2:   Introspection of the overcloud nodes 
+Step 3: run the playbook which will setup the target host 
 
+```
+ansible-playbook create-lab-environments.yml -k
+```
 
- 
+Step4:   Login into the undercloud VM and do Introspection of the overcloud nodes 
+
 ```
 (undercloud) [stack@env-1-undercloud ~]$ Source /home/stack/stackrc
 (undercloud) [stack@env-1-undercloud ~]$ openstack overcloud node import /home/stack/instack-env.json
@@ -39,7 +50,6 @@ Verify :
 ```
 (undercloud) [stack@env-1-undercloud ~]$ openstack baremetal node list
 ```
- 
  
 
 
