@@ -5,7 +5,7 @@ Step1: git clone
 
 
 ```
-git clone https://github.com/broskos/vancouver-lab
+git clone https://github.com/kratna888/WORKSHOP
 ```
  
 Step 2: update the hosts file 
