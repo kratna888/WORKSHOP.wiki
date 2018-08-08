@@ -15,26 +15,13 @@ Step 2: update the hosts file
 vi hosts
 ```
 
-example :
-``` 
-[servers]
-10.10.16.102 instances=1 starting_ip=101
-```
- 
-Please Note in this playbook the target node IPs are harder to be 10.10.17.x, please replace them with your target node IP. 
-
-roles/undercloud/tasks/main.yml  << - in this file , replace the IPADDR and GATEWAY 
-build-undercloud-vm.yml << -- replace 10.10.17 with your undercloud VM IP
-counter.yml <<-- 10.10.17 with your target node IP
-
-
-Step 3: run the playbook which will setup the target host 
+Step 2: run the playbook which will setup the target host 
 
 ```
 ansible-playbook create-lab-environments.yml -k
 ```
 
-Step4:   Login into the undercloud VM and do Introspection of the overcloud nodes 
+Step3:   Login into the undercloud VM and do Introspection of the overcloud nodes 
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ Source /home/stack/stackrc
@@ -55,13 +42,13 @@ Verify :
 
 All 3 nodes should be in power off available state 
 
-Step 3:   Start a Screen Session 
+Step 4:   Start a Screen Session 
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ screen
 ```
 
-Step 4:  Start the Overcloud Deployment 
+Step 5:  Start the Overcloud Deployment 
 
 ```
 openstack overcloud deploy --templates tripleo-heat-templates -e docker_registry.yaml -e tripleo-heat-templates/environments/network-isolation.yaml -e tripleo-heat-templates/environments/docker.yaml -e tripleo-heat-templates/extraconfig/pre_deploy/rhel-registration/environment-rhel-registration.yaml -e tripleo-heat-templates/environments/contrail/contrail-services.yaml -e tripleo-heat-templates/environments/contrail/contrail-net.yaml --roles-file tripleo-heat-templates/roles_data_contrail_aio.yaml
@@ -70,14 +57,14 @@ openstack overcloud deploy --templates tripleo-heat-templates -e docker_registry
 
 The deployment takes about ~ 65 minutes 
 
-Step 5: Log into the overcloud 
+Step 6: Log into the overcloud 
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ source overcloudrc
 ```
 
 
-Step 6: Download a cirros image 
+Step 7: Download a cirros image 
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ curl -O http://download.cirros-cloud.net/0.3.5/cirros-0.3.5-x86_64-disk.img
@@ -86,7 +73,7 @@ or
 ```
 
 
-Step 7:  Image Create 
+Step 8:  Image Create 
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ openstack image create --container-format bare --disk-format qcow2 --file cirros-0.3.5-x86_64-disk.img cirros
@@ -95,14 +82,14 @@ openstack image create --container-format bare --disk-format qcow2 --file tinyco
 ```
 
 
-Step 8:  Flavor Create 
+Step 9:  Flavor Create 
 
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ openstack flavor create --public cirros --id auto --ram 64 --disk 0 --vcpus 1
 ```
 
-Step 9:  Create a network and a subnet 
+Step 10:  Create a network and a subnet 
 
 
 ```
@@ -114,7 +101,7 @@ Step 9:  Create a network and a subnet
 ```
  
 
-Step 10 : Create an Instance 
+Step 11 : Create an Instance 
 
 
 ```
