@@ -1,7 +1,8 @@
-Welcome to 
+Welcome to the lab guide for Contrail Networking in Redhat OpenStack environment -  Installation and Cluster Bring-up
 
+Please wait for the classroom instructor to assign you a sandbox. IP address and CREDs for this sandbox will be provided by your instructor 
 
-Step3:   Login into the undercloud VM and do Introspection of the overcloud nodes 
+Step1:   Login into the undercloud VM and do Introspection of the overcloud nodes 
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ Source /home/stack/stackrc
@@ -22,13 +23,13 @@ Verify :
 
 All 3 nodes should be in power off available state 
 
-Step 4:   Start a Screen Session 
+Step 2:   Start a Screen Session 
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ screen
 ```
 
-Step 5:  Start the Overcloud Deployment 
+Step 3:  Start the Overcloud Deployment 
 
 ```
 openstack overcloud deploy --templates tripleo-heat-templates -e docker_registry.yaml -e tripleo-heat-templates/environments/network-isolation.yaml -e tripleo-heat-templates/environments/docker.yaml -e tripleo-heat-templates/extraconfig/pre_deploy/rhel-registration/environment-rhel-registration.yaml -e tripleo-heat-templates/environments/contrail/contrail-services.yaml -e tripleo-heat-templates/environments/contrail/contrail-net.yaml --roles-file tripleo-heat-templates/roles_data_contrail_aio.yaml
@@ -37,14 +38,14 @@ openstack overcloud deploy --templates tripleo-heat-templates -e docker_registry
 
 The deployment takes about ~ 65 minutes 
 
-Step 6: Log into the overcloud 
+Step 4: Log into the overcloud 
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ source overcloudrc
 ```
 
 
-Step 7: Download a cirros image 
+Step 5: Download a cirros image 
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ curl -O http://download.cirros-cloud.net/0.3.5/cirros-0.3.5-x86_64-disk.img
@@ -53,7 +54,7 @@ or
 ```
 
 
-Step 8:  Image Create 
+Step 6:  Image Create 
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ openstack image create --container-format bare --disk-format qcow2 --file cirros-0.3.5-x86_64-disk.img cirros
@@ -62,14 +63,14 @@ openstack image create --container-format bare --disk-format qcow2 --file tinyco
 ```
 
 
-Step 9:  Flavor Create 
+Step 7:  Flavor Create 
 
 
 ```
 (undercloud) [stack@env-1-undercloud ~]$ openstack flavor create --public cirros --id auto --ram 64 --disk 0 --vcpus 1
 ```
 
-Step 10:  Create a network and a subnet 
+Step 8:  Create a network and a subnet 
 
 
 ```
@@ -81,7 +82,7 @@ Step 10:  Create a network and a subnet
 ```
  
 
-Step 11 : Create an Instance 
+Step 9 : Create an Instance 
 
 
 ```
